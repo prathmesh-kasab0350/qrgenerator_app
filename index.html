@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8f1738">
+  <title>Link Hub &amp; QR Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- BUILDER & AUTH VIEW -->
+  <main id="builderView" class="page">
+    <div class="top-bar">
+      <span id="dbModePill" class="mode-pill">Local Mode</span>
+      <div class="top-actions">
+        <span id="userEmailPill" class="mode-pill hidden"></span>
+        <button type="button" id="logoutBtn" class="btn-mini hidden">Logout</button>
+        <button type="button" id="toggleDbSetupBtn" class="btn-mini">Online DB Setup</button>
+      </div>
+    </div>
+
+    <!-- Supabase Setup Panel -->
+    <section id="dbSetupPanel" class="panel-card hidden">
+      <h3>Connect Online DB (Supabase)</h3>
+      <p class="panel-note">
+        100% Frontend — no backend needed. Paste your Supabase Project URL and Anon Key (and run <code>supabase_schema.sql</code> in Supabase SQL Editor).
+      </p>
+      <div class="field-group">
+        <label for="sbUrlInput"><span>Supabase URL</span></label>
+        <input type="url" id="sbUrlInput" placeholder="https://xxxxx.supabase.co">
+      </div>
+      <div class="field-group">
+        <label for="sbKeyInput"><span>Supabase Anon Key</span></label>
+        <input type="text" id="sbKeyInput" placeholder="eyJhbGciOiJI...">
+      </div>
+      <div class="top-actions">
+        <button type="button" id="saveDbCfgBtn" class="btn-chip">Save &amp; Connect</button>
+        <button type="button" id="clearDbCfgBtn" class="btn-mini">Use Local Mode</button>
+      </div>
+      <div id="dbCfgStatus" class="status-banner info hidden"></div>
+    </section>
+
+    <div id="brandMark" class="mark" aria-hidden="true">♥</div>
+    <h1>Link Hub &amp; QR Builder</h1>
+    <p class="sub">Upload a circular logo, choose or customize a theme, add up to 5 links (1 required + 4 optional), and generate a shareable link + QR code.</p>
+
+    <!-- Auth Card (shown when Supabase is enabled and user is logged out) -->
+    <section id="authCard" class="panel-card hidden">
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="auth-tab active">Login</button>
+        <button type="button" id="tabSignup" class="auth-tab">Sign Up</button>
+      </div>
+      <form id="authForm">
+        <div class="field-group">
+          <label for="authEmail"><span>Email</span></label>
+          <input type="email" id="authEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="field-group">
+          <label for="authPassword"><span>Password</span></label>
+          <input type="password" id="authPassword" placeholder="Minimum 6 characters" minlength="6" required>
+        </div>
+        <button type="submit" id="authSubmitBtn" class="btn-primary">Login</button>
+        <div id="authStatus" class="status-banner hidden"></div>
+      </form>
+    </section>
+
+    <!-- Builder Form -->
+    <form id="builderForm" class="builder-form" novalidate>
+      <div class="field-group">
+        <label for="pageTitle">
+          <span>Business / Page Name</span>
+          <span class="badge optional">Optional</span>
+        </label>
+        <input type="text" id="pageTitle" placeholder="e.g. CITY heart / सिटी हार्ट" maxlength="80">
+      </div>
+
+      <div class="field-group">
+        <label for="pageSubtitle">
+          <span>Tagline / Subtitle</span>
+          <span class="badge optional">Optional</span>
+        </label>
+        <input type="text" id="pageSubtitle" placeholder="e.g. We’d love to stay connected with you." maxlength="140">
+      </div>
+
+      <div class="field-group">
+        <div class="section-head">
+          <span>Brand Logo (Circle)</span>
+          <span class="badge optional">Optional</span>
+        </div>
+        <div class="logo-upload-box">
+          <label class="upload-btn" for="logoInput">
+            Upload Logo
+            <input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp,image/gif">
+          </label>
+          <span id="logoFileName" class="logo-file-name">No logo chosen (uses ♥ icon)</span>
+          <button type="button" id="removeLogoBtn" class="btn-mini hidden">Remove</button>
+        </div>
+      </div>
+
+      <div class="theme-section">
+        <div class="section-head">
+          <span>Page Theme</span>
+          <span class="badge optional">Preset / Custom</span>
+        </div>
+        <div id="themeGrid" class="theme-grid"></div>
+        <div id="customThemeBox" class="custom-theme-box hidden">
+          <div class="color-grid">
+            <label class="color-item">
+              <span>Background</span>
+              <input type="color" id="customBg" value="#fff8f5">
+            </label>
+            <label class="color-item">
+              <span>Card Color</span>
+              <input type="color" id="customCard" value="#ffffff">
+            </label>
+            <label class="color-item">
+              <span>Accent</span>
+              <input type="color" id="customAccent" value="#8f1738">
+            </label>
+            <label class="color-item">
+              <span>Text Color</span>
+              <input type="color" id="customText" value="#321b24">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="links-section">
+        <p class="section-title">Your Links (1 Required + 4 Optional)</p>
+        <div id="linkSlotsContainer"></div>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn-primary">OK — Generate Link &amp; QR</button>
+      <div id="errorBanner" class="status-banner error hidden" role="alert"></div>
+    </form>
+
+    <!-- Generated Result -->
+    <section id="resultPanel" class="result-panel hidden" aria-live="polite">
+      <h2>Saved &amp; Ready to Share!</h2>
+      <p class="result-sub">Open this link or scan the QR code to load your saved page from the database.</p>
+
+      <div class="generated-link-box">
+        <a id="generatedLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <button type="button" id="copyLinkBtn" class="btn-chip">Copy</button>
+        <a id="openPageBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-chip">Open ↗</a>
+      </div>
+
+      <div class="qr-frame">
+        <canvas id="qrCanvas"></canvas>
+      </div>
+
+      <div class="download-row">
+        <button type="button" id="downloadPngBtn" class="btn-download">⬇ Download QR (PNG)</button>
+        <button type="button" id="downloadSvgBtn" class="btn-download secondary">⬇ Download QR (SVG)</button>
+      </div>
+    </section>
+
+    <section id="recentSection" class="recent-box hidden">
+      <h3>Saved Pages</h3>
+      <div id="recentList" class="recent-list"></div>
+    </section>
+
+    <footer>100% Frontend Static App · Works with Supabase Online DB or Local Mode</footer>
+  </main>
+
+  <!-- PUBLIC LANDING PAGE VIEW (?p=<slug>) -->
+  <main id="publicView" class="page public-page hidden">
+    <div id="publicMark" class="mark" aria-hidden="true">♥</div>
+    <h1 id="publicTitle">Loading...</h1>
+    <p id="publicSubtitle" class="sub"></p>
+
+    <p class="intro">Thank you for choosing us!</p>
+    <p class="hint">Choose an option below</p>
+
+    <div id="publicLinks"></div>
+
+    <section id="publicQrSection" class="qr-wrap">
+      <p id="publicQrLabel">Scan or share this page</p>
+      <canvas id="publicQrCanvas"></canvas>
+      <div class="download-row">
+        <button type="button" id="publicDownloadQrBtn" class="btn-chip">Download QR (PNG)</button>
+      </div>
+    </section>
+
+    <footer>
+      <span id="publicFooterBrand"></span> · <a href="index.html">Create your own page</a>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
