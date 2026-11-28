@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8f1738">
+  <title>CITY heart | Connect With Us</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 28px 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #321b24;
+      background: radial-gradient(circle at top left, #ffe8ed 0, transparent 38%),
+                  linear-gradient(145deg, #fff8f5, #f8e8ec 58%, #f4dce3);
+    }
+    .page {
+      width: 100%; max-width: 430px; text-align: center;
+      padding: 34px 25px 28px; border-radius: 28px;
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(143,23,56,.12);
+      box-shadow: 0 18px 55px rgba(89,25,47,.13);
+    }
+    .mark {
+      width: 76px; height: 76px; margin: 0 auto 15px; border-radius: 24px;
+      display: grid; place-items: center; color: white; font-size: 34px;
+      background: linear-gradient(145deg, #b52a50, #76132f);
+      box-shadow: 0 9px 22px rgba(143,23,56,.24);
+    }
+    h1 { margin: 0; font-size: 32px; letter-spacing: 1.5px; color: #851b3a; }
+    .sub { margin: 9px 0 25px; color: #80636d; font-size: 14px; line-height: 1.5; }
+    .intro { font-size: 17px; font-weight: 700; margin: 0 0 7px; }
+    .hint { margin: 0 0 22px; font-size: 13px; color: #8a737b; }
+    .action {
+      display: flex; align-items: center; gap: 14px; text-align: left;
+      padding: 16px; margin: 13px 0; border-radius: 17px;
+      text-decoration: none; color: #fff;
+      transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 0 7px 16px rgba(60,20,35,.12);
+    }
+    .action:hover { transform: translateY(-2px); box-shadow: 0 11px 22px rgba(60,20,35,.16); }
+    .review { background: linear-gradient(110deg, #9c2442, #c14a61); }
+    .instagram { background: linear-gradient(110deg, #713b82, #c04472 58%, #e17a50); }
+    .ico { width: 43px; height: 43px; flex: 0 0 43px; border-radius: 13px;
+      display: grid; place-items: center; background: rgba(255,255,255,.19); font-size: 23px; }
+    .action strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .action small { display: block; font-size: 12px; opacity: .88; }
+    .arrow { margin-left: auto; font-size: 22px; opacity: .9; }
+    .qr-wrap { margin: 25px auto 0; padding-top: 20px; border-top: 1px solid #f0e2e6; }
+    .qr-wrap p { margin: 0 0 12px; font-size: 12px; color: #80636d; }
+    #qrcode { display: inline-block; padding: 10px; background: #fff; border: 1px solid #f0e2e6; border-radius: 12px; min-height: 20px; }
+    #qrcode img, #qrcode canvas { display: block; margin: auto; }
+    .qr-note { margin: 10px 0 0 !important; font-size: 10px !important; line-height: 1.5; }
+    footer { margin-top: 22px; color: #a18b93; font-size: 11px; }
+    @media (max-width: 360px) { .page { padding: 28px 18px 23px; } h1 { font-size: 28px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="mark" aria-hidden="true">♥</div>
+    <h1>CITY heart</h1>
+    <p class="sub">We’d love to stay connected with you.</p>
+
+    <p class="intro">Thank you for choosing us!</p>
+    <p class="hint">Choose an option below</p>
+
+    <a class="action review"
+       href="https://www.google.com/travel/hotels/hotel%20city%20heart%20shirdi/entity/CgoIpOS_o6mh38x5EAE/reviews?q=hotel%20city%20heart%20shirdi&g2lb=4965990%2C72471280%2C72573224%2C72647020%2C72686036%2C72803964%2C72882230%2C73064764%2C121529350%2C121608706%2C121738283%2C121921501%2C121951222%2C122078727%2C122093076%2C122097177%2C122201282%2C122216748&hl=en-IN&gl=in&ssta=1&ts=CAEaSQorEicyJTB4M2JkYzViOTU1MGY0Y2E2ZDoweDc5OTk3ZDBhOTQ2ZmYyMjQaABIaEhQKBwjqDxALGAkSBwjqDxALGAoYATICEAAqCQoFOgNJTlIaAA&rp=EKTkv6Opod_MeTgCQABIAcABAg&ictx=111&utm_campaign=sharing&utm_medium=link&utm_source=htls"
+       target="_blank" rel="noopener noreferrer">
+      <span class="ico">★</span>
+      <span><strong>Give Us a Google Review</strong><small>Your feedback means a lot to us</small></span>
+      <span class="arrow">›</span>
+    </a>
+
+    <a class="action instagram"
+       href="https://www.instagram.com/hotelcityheartshirdi?utm_source=ig_web_button_share_sheet&cnvx=ZDNlZDc0MzIxNw=="
+       target="_blank" rel="noopener noreferrer">
+      <span class="ico">◎</span>
+      <span><strong>Follow Us on Instagram</strong><small>Stay updated and connected</small></span>
+      <span class="arrow">›</span>
+    </a>
+
+    <section class="qr-wrap">
+      <p>Scan this page to connect with CITY heart</p>
+      <div id="qrcode" aria-label="QR code for this landing page"></div>
+      <p class="qr-note">The QR code will point to this landing page after you publish it online.</p>
+    </section>
+    <footer>Thank you for being a part of CITY heart.</footer>
+  </main>
+  <script>
+    const qrBox = document.getElementById("qrcode");
+    const pageUrl = window.location.href;
+    if (window.QRCode && /^https?:\/\//i.test(pageUrl)) {
+      new QRCode(qrBox, { text: pageUrl, width: 150, height: 150,
+        colorDark: "#321b24", colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H });
+    } else {
+      qrBox.textContent = "Publish this page online to generate its QR code.";
+      qrBox.style.padding = "18px";
+      qrBox.style.fontSize = "12px";
+    }
+  </script>
+</body>
+</html>
